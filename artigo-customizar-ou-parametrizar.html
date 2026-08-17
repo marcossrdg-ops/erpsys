@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Customizar ou parametrizar no Protheus? O critério | ERP SYS</title>
+<meta name="description" content="Os quatro caminhos antes de aprovar desenvolvimento no Protheus e os tres testes que definem o custo da sua proxima migracao de release." />
+<meta name="theme-color" content="#0B4478" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Customizar ou parametrizar no Protheus? O critério | ERP SYS" />
+<meta property="og:description" content="Os quatro caminhos antes de aprovar desenvolvimento no Protheus e os tres testes que definem o custo da sua proxima migracao de release." />
+<meta property="og:locale" content="pt_BR" />
+<link rel="icon" href="marca.svg" />
+<link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topbar">
+  <div class="shell topbar__in">
+    <a class="logo" href="index.html">
+      <svg class="logo__mark" viewBox="0 0 48 48" role="img" aria-label="ERP SYS">
+        <defs><linearGradient id="mkTopo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A78C8" /><stop offset="1" stop-color="#0A3D6E" /></linearGradient></defs>
+        <rect width="48" height="48" rx="12" fill="url(#mkTopo)" />
+        <g fill="#FFFFFF"><rect x="9" y="12" width="4.6" height="24" rx="1.4" /><rect x="9" y="12" width="12" height="4.6" rx="1.4" /><rect x="9" y="21.7" width="9" height="4.6" rx="1.4" /><rect x="9" y="31.4" width="12" height="4.6" rx="1.4" /></g>
+        <g fill="#7BE3AE"><rect x="26" y="12" width="13" height="4.6" rx="1.4" /><rect x="26" y="12" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="21.7" width="13" height="4.6" rx="1.4" /><rect x="34.4" y="21.7" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="31.4" width="13" height="4.6" rx="1.4" /></g>
+      </svg>
+      <span class="logo__txt"><span class="logo__name">ERP SYS</span><span class="logo__kind">Consultoria Protheus</span></span>
+    </a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html" >Início</a>
+      <a href="servicos.html" >Serviços</a>
+      <a href="cases.html" >Cases</a>
+      <a href="artigos.html" aria-current="page">Artigos</a>
+      <a href="sobre.html" >Sobre</a>
+      <a href="contato.html" >Contato</a>
+    </nav>
+    <button class="icon-btn" id="btn-tema" type="button" aria-label="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" /></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-painel" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <a class="btn btn--go" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS%20e%20gostaria%20de%20falar%20sobre%20o%20meu%20Protheus." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+      Falar com especialista
+    </a>
+  </div>
+  <div class="menu-panel" id="menu-painel" data-open="false">
+    <a href="index.html" >Início</a>
+    <a href="servicos.html" >Serviços</a>
+    <a href="cases.html" >Cases</a>
+    <a href="artigos.html" aria-current="page">Artigos</a>
+    <a href="sobre.html" >Sobre</a>
+    <a href="contato.html" >Contato</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="phero">
+    <div class="shell phero__in">
+      <nav class="crumb" aria-label="Trilha de navegação">
+        <a href="index.html">Início</a><span aria-hidden="true">/</span><a href="artigos.html">Artigos</a><span aria-hidden="true">/</span><span>Customizar ou parametrizar</span>
+      </nav>
+      <h1>Customizar ou parametrizar? O critério que economiza release</h1>
+      <p>Quando o padrão resolve, quando não resolve, e por que essa decisão define o custo da sua
+        próxima atualização de versão.</p>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="shell">
+      <div class="prose reveal">
+        <p><b>Toda customização é uma dívida.</b> Não é uma dívida ruim &mdash; às vezes é o melhor
+          investimento possível. Mas é dívida: alguém vai pagar juros nela na próxima atualização de
+          release, e esse alguém é você. A pergunta certa não é "dá para customizar?". É "vale a
+          dívida?".</p>
+
+        <h2>Antes de tudo: existem quatro caminhos, não dois</h2>
+        <p>Quando um processo não funciona como a empresa precisa, a discussão costuma pular direto
+          para "vamos desenvolver". Mas existem quatro saídas, em ordem crescente de custo:</p>
+        <ol>
+          <li><b>O padrão já faz, e ninguém sabia.</b> Mais comum do que parece. Rotina que existe e
+            não é usada, campo que já está no dicionário, relatório padrão que ninguém abriu.</li>
+          <li><b>É parametrização.</b> Parâmetro, tabela auxiliar, alçada, TES, tipo de movimento.
+            Custa horas de consultoria, não de desenvolvimento, e sobrevive a qualquer release.</li>
+          <li><b>É dicionário.</b> Campo novo, índice, gatilho, validação de cadastro. Custa pouco,
+            mas exige rigor: dicionário desalinhado é a origem daquele erro que só acontece em uma
+            filial.</li>
+          <li><b>É customização.</b> Código. Ponto de entrada, rotina própria, relatório novo. É a
+            última opção &mdash; não porque seja ruim, mas porque é a única que você mantém para
+            sempre.</li>
+        </ol>
+
+        <div class="prose__note">
+          <b>Regra prática</b>
+          Se ninguém consegue explicar em duas frases por que o padrão não atende, o levantamento
+          ainda não terminou. Customização decidida no meio da reunião é a que dá problema depois.
+        </div>
+
+        <h2>Os três testes antes de aprovar um desenvolvimento</h2>
+        <h3>1. O teste do processo</h3>
+        <p>A regra que estamos querendo colocar no sistema é uma regra <i>de negócio</i> ou é um
+          <i>hábito</i>? Existe diferença enorme entre "a nota não pode sair sem o pedido aprovado"
+          (regra) e "a gente sempre fez nessa ordem" (hábito). Automatizar hábito é caro e engessa a
+          operação. Vale perguntar: se o processo mudasse para o jeito padrão do sistema, o que
+          exatamente se perderia?</p>
+
+        <h3>2. O teste da frequência</h3>
+        <p>Quantas vezes por mês esse caso acontece? Uma customização que resolve algo que ocorre
+          duas vezes ao ano quase nunca se paga. Já uma validação que impede erro em cem lançamentos
+          diários se paga no primeiro mês. O cálculo é simples: tempo economizado por ocorrência ×
+          frequência, contra o custo de desenvolver <b>mais</b> o custo de manter.</p>
+
+        <h3>3. O teste do release</h3>
+        <p>Este é o que quase ninguém faz. Pergunte: <b>onde</b> essa customização vai morar? A
+          resposta muda tudo:</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Onde o código fica</th><th>O que acontece no próximo release</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ponto de entrada</td><td>Sobrevive na maioria dos casos. Ajuste pequeno quando a rotina padrão muda de assinatura.</td></tr>
+              <tr><td>Fonte próprio (rotina nova)</td><td>Sobrevive. Precisa recompilar e testar, mas não conflita com o padrão.</td></tr>
+              <tr><td>Fonte padrão alterado</td><td>É sobrescrito ou entra em conflito. Cada atualização volta a ser um projeto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A terceira linha é a que transforma release em pesadelo. E o pior: normalmente ela foi
+          escolhida porque era o caminho mais rápido naquela sexta-feira, anos atrás.</p>
+
+        <div class="prose__warn">
+          <b>Sinal de alerta</b>
+          Se o seu ambiente está há mais de dois releases sem atualizar e o motivo é "medo de quebrar
+          as customizações", o problema não é o release. É onde as customizações foram feitas.
+          <a href="artigo-migracao-release.html">Tem artigo específico sobre isso</a>.
+        </div>
+
+        <h2>Quando customizar é a decisão certa</h2>
+        <p>Para não parecer que a resposta é sempre "não customize", vale listar os casos em que o
+          desenvolvimento se paga rápido:</p>
+        <ul>
+          <li><b>Impedir erro na origem.</b> Validação que bloqueia o lançamento errado custa muito
+            menos que o acerto de saldo depois.</li>
+          <li><b>Eliminar digitação repetida.</b> Importação, geração automática, rotina que roda por
+            job. Aqui o retorno é direto e mensurável.</li>
+          <li><b>Rastreabilidade que o negócio exige.</b> Controle de número de série, lote,
+            consignação. Setores regulados não têm escolha.</li>
+          <li><b>Colocar informação na mão de quem está fora do ERP.</b> Aprovação, solicitação e
+            consulta pelo celular via integração. Resolve gargalo de processo, não de sistema.</li>
+          <li><b>Prazo legal antes do release.</b> Quando a obrigação fiscal chega primeiro, a
+            customização é ponte &mdash; e deve ser feita já prevendo a data de desativação.</li>
+        </ul>
+
+        <h2>O que pedir de quem vai desenvolver</h2>
+        <p>Independente de quem faça, três coisas deveriam ser condição de aceite:</p>
+        <ul>
+          <li><b>O fonte é seu</b>, comentado, no seu repositório de customizações.</li>
+          <li><b>Está documentado</b> o que a rotina faz, quais tabelas ela toca e em que ponto de
+            entrada ela se pendura.</li>
+          <li><b>Foi homologado pelo key user</b>, incluindo os casos de exceção &mdash; e não
+            apenas o caminho em que tudo dá certo.</li>
+        </ul>
+        <p>Sem isso, a customização funciona hoje e vira caixa-preta em dois anos, quando quem a
+          escreveu não estiver mais por perto.</p>
+
+        <div class="prose__note">
+          <b>Na dúvida sobre um pedido de desenvolvimento?</b>
+          O diagnóstico não é cobrado, e em boa parte dos casos a conclusão é que o padrão resolve.
+          <a href="contato.html">Traga o caso para a conversa</a>.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band band--deep">
+    <div class="shell">
+      <div class="head head--center reveal" style="margin-bottom:1.75rem">
+        <span class="eyebrow">Próximo passo</span>
+        <h2>Vamos olhar o seu caso?</h2>
+        <p>O diagnóstico é uma conversa de 30 a 60 minutos, sem custo e sem compromisso. Você sai
+          dela sabendo o que precisa ser feito e o que isso envolve de prazo.</p>
+      </div>
+      <div style="display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap">
+        <a class="btn btn--go" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS.%20Gostaria%20de%20um%20diagn%C3%B3stico%20do%20meu%20Protheus." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn btn--onDeep" href="contato.html">Ver formas de contato</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__in">
+    <div>
+      <a class="logo logo--onDeep" href="index.html">
+        <svg class="logo__mark" viewBox="0 0 48 48" role="img" aria-label="ERP SYS">
+          <defs><linearGradient id="mkRodape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A78C8" /><stop offset="1" stop-color="#0A3D6E" /></linearGradient></defs>
+          <rect width="48" height="48" rx="12" fill="url(#mkRodape)" />
+          <g fill="#FFFFFF"><rect x="9" y="12" width="4.6" height="24" rx="1.4" /><rect x="9" y="12" width="12" height="4.6" rx="1.4" /><rect x="9" y="21.7" width="9" height="4.6" rx="1.4" /><rect x="9" y="31.4" width="12" height="4.6" rx="1.4" /></g>
+          <g fill="#7BE3AE"><rect x="26" y="12" width="13" height="4.6" rx="1.4" /><rect x="26" y="12" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="21.7" width="13" height="4.6" rx="1.4" /><rect x="34.4" y="21.7" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="31.4" width="13" height="4.6" rx="1.4" /></g>
+        </svg>
+        <span class="logo__txt"><span class="logo__name">ERP SYS</span><span class="logo__kind">Consultoria Protheus</span></span>
+      </a>
+      <p>Consultoria, sustentação e desenvolvimento TOTVS Protheus para empresas que precisam do
+        ERP acompanhando a operação.</p>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="implantacao-protheus.html">Implantação e consultoria</a></li>
+        <li><a href="sustentacao-protheus.html">Sustentação mensal</a></li>
+        <li><a href="desenvolvimento-advpl.html">Desenvolvimento ADVPL</a></li>
+        <li><a href="integracoes-protheus.html">Integrações e APIs</a></li>
+        <li><a href="migracao-release-protheus.html">Migração de release</a></li>
+        <li><a href="power-bi-protheus.html">Painéis e Power BI</a></li>
+        <li><a href="treinamento-protheus.html">Treinamento</a></li>
+        <li><a href="alocacao-especialista.html">Alocação de especialista</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="servicos.html">Todos os serviços</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="artigos.html">Artigos</a></li>
+        <li><a href="sobre.html">Sobre a ERP SYS</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5511953378420" target="_blank" rel="noopener">WhatsApp (11) 95337-8420</a></li>
+        <li><a href="mailto:marcoss.rdg@gmail.com">marcoss.rdg@gmail.com</a></li>
+        <li>São Paulo, SP</li>
+        <li>Atendimento remoto no Brasil</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell foot__bar">
+    <p>ERP SYS CONSULTORIA LTDA</p>
+    <p>TOTVS e Protheus são marcas de TOTVS S.A. Esta consultoria é independente.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS%20e%20gostaria%20de%20falar%20sobre%20o%20meu%20Protheus." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+  <span>Fale conosco</span>
+</a>
+
+<script src="site.js"></script>
+</body>
+</html>

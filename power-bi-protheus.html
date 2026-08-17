@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Power BI com dados do Protheus | ERP SYS Consultoria</title>
+<meta name="description" content="Paineis e Power BI sobre a base do Protheus em SQL Server ou Oracle: indicadores de compras, estoque, faturamento e financeiro com atualizacao automatica." />
+<meta name="theme-color" content="#0B4478" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Power BI com dados do Protheus | ERP SYS Consultoria" />
+<meta property="og:description" content="Paineis e Power BI sobre a base do Protheus em SQL Server ou Oracle: indicadores de compras, estoque, faturamento e financeiro com atualizacao automatica." />
+<meta property="og:locale" content="pt_BR" />
+<link rel="icon" href="marca.svg" />
+<link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topbar">
+  <div class="shell topbar__in">
+    <a class="logo" href="index.html">
+      <svg class="logo__mark" viewBox="0 0 48 48" role="img" aria-label="ERP SYS">
+        <defs><linearGradient id="mkTopo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A78C8" /><stop offset="1" stop-color="#0A3D6E" /></linearGradient></defs>
+        <rect width="48" height="48" rx="12" fill="url(#mkTopo)" />
+        <g fill="#FFFFFF"><rect x="9" y="12" width="4.6" height="24" rx="1.4" /><rect x="9" y="12" width="12" height="4.6" rx="1.4" /><rect x="9" y="21.7" width="9" height="4.6" rx="1.4" /><rect x="9" y="31.4" width="12" height="4.6" rx="1.4" /></g>
+        <g fill="#7BE3AE"><rect x="26" y="12" width="13" height="4.6" rx="1.4" /><rect x="26" y="12" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="21.7" width="13" height="4.6" rx="1.4" /><rect x="34.4" y="21.7" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="31.4" width="13" height="4.6" rx="1.4" /></g>
+      </svg>
+      <span class="logo__txt"><span class="logo__name">ERP SYS</span><span class="logo__kind">Consultoria Protheus</span></span>
+    </a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html" >Início</a>
+      <a href="servicos.html" aria-current="page">Serviços</a>
+      <a href="cases.html" >Cases</a>
+      <a href="artigos.html" >Artigos</a>
+      <a href="sobre.html" >Sobre</a>
+      <a href="contato.html" >Contato</a>
+    </nav>
+    <button class="icon-btn" id="btn-tema" type="button" aria-label="Alternar tema claro e escuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" /></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-painel" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <a class="btn btn--go" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS%20e%20gostaria%20de%20falar%20sobre%20o%20meu%20Protheus." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+      Falar com especialista
+    </a>
+  </div>
+  <div class="menu-panel" id="menu-painel" data-open="false">
+    <a href="index.html" >Início</a>
+    <a href="servicos.html" aria-current="page">Serviços</a>
+    <a href="cases.html" >Cases</a>
+    <a href="artigos.html" >Artigos</a>
+    <a href="sobre.html" >Sobre</a>
+    <a href="contato.html" >Contato</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="phero">
+    <div class="shell phero__in">
+      <nav class="crumb" aria-label="Trilha de navegação">
+        <a href="index.html">Início</a><span aria-hidden="true">/</span><a href="servicos.html">Serviços</a><span aria-hidden="true">/</span><span>Painéis e Power BI</span>
+      </nav>
+      <h1>Painéis e Power BI sobre a base do Protheus</h1>
+      <p>Indicador de compras, estoque, faturamento e financeiro saindo direto do SQL Server ou do
+        Oracle, atualizando sozinho. Fim do relatório que alguém monta na planilha toda
+        segunda-feira.</p>
+      <a class="btn btn--go" href="contato.html">Falar sobre indicadores</a>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="shell split">
+      <div class="reveal">
+        <span class="eyebrow">O que é entregue</span>
+        <h2 style="font-size:clamp(1.7rem,1.25rem + 1.5vw,2.3rem); margin-top:.6rem">Número confiável, com a conta explicada</h2>
+        <ul class="checks" style="margin-top:1.6rem">
+          <li><span><b>Definição dos indicadores</b> junto com quem cobra o resultado, para o painel responder pergunta de gestão e não mostrar gráfico bonito.</span></li>
+          <li><span><b>Queries otimizadas</b> sobre a base do Protheus, respeitando filial, filtro de deletado e as particularidades do dicionário.</span></li>
+          <li><span><b>Modelo de dados no Power BI</b> com relacionamentos, medidas em DAX e calendário próprio.</span></li>
+          <li><span><b>Atualização automática</b> agendada, sem ninguém precisar exportar nada.</span></li>
+          <li><span><b>Painéis para celular</b>, porque quem cobra número raramente está no computador.</span></li>
+          <li><span><b>Documentação da regra de cálculo</b> de cada indicador. Quando alguém questionar o número, a conta está registrada.</span></li>
+        </ul>
+      </div>
+      <aside class="aside reveal">
+        <h3>Como é contratado</h3>
+        <p><b>Projeto com escopo fechado</b> por painel, ou por conjunto de indicadores de uma área.</p>
+        <p>Se você não tem Power BI, também é possível entregar o painel como <b>tela web</b>,
+          consumindo os dados por REST. Vale avaliar as duas opções no diagnóstico.</p>
+        <a class="btn btn--go" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20pain%C3%A9is%20e%20Power%20BI%20com%20dados%20do%20Protheus." target="_blank" rel="noopener">Falar sobre painéis</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--blue">
+    <div class="shell">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Quando faz sentido</span>
+        <h2>Situações em que o painel resolve</h2>
+      </div>
+      <ul class="pains reveal">
+        <li>Relatório montado na mão toda semana</li>
+        <li>Dois departamentos com números diferentes</li>
+        <li>Reunião que começa discutindo se o dado está certo</li>
+        <li>Ninguém sabe o estoque parado em tempo real</li>
+        <li>Decisão tomada com dado do mês passado</li>
+        <li>Consulta que travava o ERP quando alguém rodava</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--paper">
+    <div class="shell">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Como é executado</span>
+        <h2>Do indicador ao painel publicado</h2>
+      </div>
+      <div class="steps reveal">
+        <article class="step">
+          <span class="step__n" aria-hidden="true">1</span>
+          <h3>Definição</h3>
+          <p>Quais perguntas o painel precisa responder e qual é a conta de cada indicador,
+            acordada por escrito.</p>
+        </article>
+        <article class="step">
+          <span class="step__n" aria-hidden="true">2</span>
+          <h3>Extração</h3>
+          <p>Queries construídas e validadas contra a tela do Protheus. Se o número não bate com o
+            sistema, ele não vai para o painel.</p>
+        </article>
+        <article class="step">
+          <span class="step__n" aria-hidden="true">3</span>
+          <h3>Painel e publicação</h3>
+          <p>Modelo, visual, atualização agendada e acesso liberado para quem precisa &mdash;
+            incluindo no celular.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--green">
+    <div class="shell">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Dúvidas</span>
+        <h2>Perguntas sobre painéis</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>O painel vai deixar o Protheus lento?</summary>
+          <p>Não deve, e é por isso que a extração é desenhada com cuidado: consulta em horário
+            combinado, filtro por período e, quando o volume pede, leitura em base de réplica.
+            Consulta pesada rodando em horário de pico é justamente o problema que o painel vem
+            resolver.</p>
+        </details>
+        <details>
+          <summary>Preciso de licença do Power BI?</summary>
+          <p>Para painel publicado e compartilhado, sim, e o custo é da Microsoft, não meu. Existe
+            alternativa sem licença: painel entregue como tela web, hospedado no seu ambiente. As
+            duas opções são comparadas no diagnóstico.</p>
+        </details>
+        <details>
+          <summary>Vocês mexem no banco do Protheus?</summary>
+          <p>Somente leitura. Painel não grava nada na base do ERP. Qualquer ajuste de dado é outro
+            tipo de serviço, com autorização específica e registro do que foi alterado.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="band band--deep">
+    <div class="shell">
+      <div class="head head--center reveal" style="margin-bottom:1.75rem">
+        <span class="eyebrow">Próximo passo</span>
+        <h2>Vamos olhar o seu caso?</h2>
+        <p>O diagnóstico é uma conversa de 30 a 60 minutos, sem custo e sem compromisso. Você sai
+          dela sabendo o que precisa ser feito e o que isso envolve de prazo.</p>
+      </div>
+      <div style="display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap">
+        <a class="btn btn--go" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS.%20Gostaria%20de%20um%20diagn%C3%B3stico%20do%20meu%20Protheus." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn btn--onDeep" href="contato.html">Ver formas de contato</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="shell foot__in">
+    <div>
+      <a class="logo logo--onDeep" href="index.html">
+        <svg class="logo__mark" viewBox="0 0 48 48" role="img" aria-label="ERP SYS">
+          <defs><linearGradient id="mkRodape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A78C8" /><stop offset="1" stop-color="#0A3D6E" /></linearGradient></defs>
+          <rect width="48" height="48" rx="12" fill="url(#mkRodape)" />
+          <g fill="#FFFFFF"><rect x="9" y="12" width="4.6" height="24" rx="1.4" /><rect x="9" y="12" width="12" height="4.6" rx="1.4" /><rect x="9" y="21.7" width="9" height="4.6" rx="1.4" /><rect x="9" y="31.4" width="12" height="4.6" rx="1.4" /></g>
+          <g fill="#7BE3AE"><rect x="26" y="12" width="13" height="4.6" rx="1.4" /><rect x="26" y="12" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="21.7" width="13" height="4.6" rx="1.4" /><rect x="34.4" y="21.7" width="4.6" height="14.3" rx="1.4" /><rect x="26" y="31.4" width="13" height="4.6" rx="1.4" /></g>
+        </svg>
+        <span class="logo__txt"><span class="logo__name">ERP SYS</span><span class="logo__kind">Consultoria Protheus</span></span>
+      </a>
+      <p>Consultoria, sustentação e desenvolvimento TOTVS Protheus para empresas que precisam do
+        ERP acompanhando a operação.</p>
+    </div>
+    <div>
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="implantacao-protheus.html">Implantação e consultoria</a></li>
+        <li><a href="sustentacao-protheus.html">Sustentação mensal</a></li>
+        <li><a href="desenvolvimento-advpl.html">Desenvolvimento ADVPL</a></li>
+        <li><a href="integracoes-protheus.html">Integrações e APIs</a></li>
+        <li><a href="migracao-release-protheus.html">Migração de release</a></li>
+        <li><a href="power-bi-protheus.html">Painéis e Power BI</a></li>
+        <li><a href="treinamento-protheus.html">Treinamento</a></li>
+        <li><a href="alocacao-especialista.html">Alocação de especialista</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="servicos.html">Todos os serviços</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="artigos.html">Artigos</a></li>
+        <li><a href="sobre.html">Sobre a ERP SYS</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="https://wa.me/5511953378420" target="_blank" rel="noopener">WhatsApp (11) 95337-8420</a></li>
+        <li><a href="mailto:marcoss.rdg@gmail.com">marcoss.rdg@gmail.com</a></li>
+        <li>São Paulo, SP</li>
+        <li>Atendimento remoto no Brasil</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell foot__bar">
+    <p>ERP SYS CONSULTORIA LTDA</p>
+    <p>TOTVS e Protheus são marcas de TOTVS S.A. Esta consultoria é independente.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5511953378420?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20ERP%20SYS%20e%20gostaria%20de%20falar%20sobre%20o%20meu%20Protheus." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.2-1.5-1.2-2.9 0-1.4.7-2 1-2.3.2-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.2 2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.5.2.5.5.5.6.1.2.1.8-.1 1.4Z" /></svg>
+  <span>Fale conosco</span>
+</a>
+
+<script src="site.js"></script>
+</body>
+</html>

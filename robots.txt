@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Troque o dominio abaixo pelo definitivo antes de publicar.
+Sitemap: https://erpsys.com.br/sitemap.xml
