@@ -472,6 +472,32 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
 .ui__chart i.on { background: var(--u-blue); }
 .ui__chart i.up { background: var(--u-green); }
 
+/* colunas de kanban */
+.ui__kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; }
+.ui__col { background: var(--u-bg); border: 1px solid var(--u-line); border-radius: .55em; padding: .55em; display: grid; gap: .4em; align-content: start; }
+.ui__col > h4 {
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: inherit; font-size: .92em; font-weight: 700; color: var(--u-ink2);
+  text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .1em;
+}
+.ui__col > h4 em { font-style: normal; background: var(--u-sunk); border-radius: 999px; padding: .1em .45em; }
+.ui__card {
+  background: var(--u-sunk); border-radius: .45em; padding: .5em .6em;
+  border-left: 3px solid var(--u-blue); font-size: .95em;
+}
+.ui__card--g { border-left-color: var(--u-green); }
+.ui__card--a { border-left-color: var(--u-amber); }
+.ui__card b { display: block; font-weight: 600; }
+.ui__card span { display: block; color: var(--u-ink2); font-size: .9em; margin-top: .15em; }
+
+/* barra de progresso / totalizador */
+.ui__total {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .7em .85em; background: #0E2A3A; color: #FFFFFF; border-radius: .55em;
+}
+.ui__total b { font-size: 1.35em; font-variant-numeric: tabular-nums; }
+.ui__total span { opacity: .7; font-size: .95em; }
+
 .ui__code {
   font-family: var(--mono); font-size: .92em; line-height: 1.6;
   background: #0E2231; color: #C9E2F2; border-radius: .6em; padding: .85em 1em;

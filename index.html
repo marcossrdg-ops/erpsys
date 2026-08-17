@@ -447,6 +447,154 @@
           </div>
         </article>
 
+        <!-- 5. bordero e CNAB -->
+        <article class="app reveal">
+          <div class="app__txt">
+            <span class="eyebrow">Automação ADVPL &middot; financeiro</span>
+            <h3>Borderô de pagamento e remessa CNAB</h3>
+            <p>Montagem do borderô por código e geração do arquivo de remessa bancária, com
+              validação dos títulos antes de o arquivo sair: dados bancários do fornecedor,
+              vencimento, valor e forma de pagamento.</p>
+            <p><b>Entrega:</b> fechamento do contas a pagar sem digitação, com a inconsistência
+              apontada antes de chegar ao banco &mdash; e não na rejeição do retorno.</p>
+            <ul class="app__tags">
+              <li>ADVPL</li><li>CNAB 240/400</li><li>SIGAFIN</li><li>Conciliação</li>
+            </ul>
+          </div>
+          <div class="app__shot">
+            <div class="ui" role="img" aria-label="Tela ilustrativa da geração de borderô e remessa CNAB">
+              <div class="ui__app">
+                <span class="ui__logo">FI</span>
+                <div><b>Borderô de Pagamento</b><span>Remessa CNAB 240 &middot; banco 341</span></div>
+                <div class="ui__who"><b>18</b><span>títulos</span></div>
+              </div>
+              <div class="ui__body">
+                <div class="ui__total">
+                  <span>Total selecionado para remessa</span>
+                  <b>R$ 284.917,30</b>
+                </div>
+                <div class="ui__list">
+                  <div class="ui__row ui__row--g">
+                    <code>NF 04412</code>
+                    <p>Fornecedor 000287<i>Vencimento 22/08 &middot; agência e conta conferidas</i></p>
+                    <span class="ui__val">R$ 12.480,00</span>
+                    <span class="ui__pill ui__pill--ok">Pronto</span>
+                  </div>
+                  <div class="ui__row ui__row--g">
+                    <code>NF 04418</code>
+                    <p>Fornecedor 000112<i>Vencimento 22/08 &middot; agência e conta conferidas</i></p>
+                    <span class="ui__val">R$ 8.750,00</span>
+                    <span class="ui__pill ui__pill--ok">Pronto</span>
+                  </div>
+                  <div class="ui__row" style="border-left-color:#D2544B">
+                    <code>NF 04430</code>
+                    <p>Fornecedor 000904<i>Conta corrente sem dígito verificador</i></p>
+                    <span class="ui__val">R$ 2.310,00</span>
+                    <span class="ui__pill ui__pill--no">Corrigir</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. importacao de XML -->
+        <article class="app app--flip reveal">
+          <div class="app__txt">
+            <span class="eyebrow">Customização ADVPL &middot; recebimento fiscal</span>
+            <h3>Importação de XML de entrada</h3>
+            <p>O XML do fornecedor vira pré-nota conferível, sem digitação. O De/Para de produto
+              por fornecedor resolve a divergência entre o código do emitente e o código interno,
+              inclusive quando o fornecedor muda a codificação.</p>
+            <p><b>Entrega:</b> conferência feita sobre a nota do fornecedor, e não sobre o que
+              alguém digitou.</p>
+            <ul class="app__tags">
+              <li>ADVPL</li><li>XML NF-e</li><li>De/Para</li><li>Pré-nota</li>
+            </ul>
+          </div>
+          <div class="app__shot">
+            <div class="ui" role="img" aria-label="Tela ilustrativa da importação de XML de nota de entrada">
+              <div class="ui__app">
+                <span class="ui__logo">XM</span>
+                <div><b>Importação de XML</b><span>NF-e 000.041.882 &middot; série 1</span></div>
+                <div class="ui__who"><b>14/15</b><span>itens ligados</span></div>
+              </div>
+              <div class="ui__body">
+                <div class="ui__kpis" style="grid-template-columns:repeat(3,1fr)">
+                  <div class="ui__kpi ui__kpi--b"><b>15</b><span>Itens no XML</span></div>
+                  <div class="ui__kpi ui__kpi--g"><b>14</b><span>De/Para OK</span></div>
+                  <div class="ui__kpi ui__kpi--a"><b>1</b><span>Sem vínculo</span></div>
+                </div>
+                <div class="ui__list">
+                  <div class="ui__row ui__row--g">
+                    <code>7891.0042</code>
+                    <p>Cateter balão 6F<i>&rarr; produto interno CAT0006</i></p>
+                    <span class="ui__val">8 un</span>
+                    <span class="ui__pill ui__pill--ok">Ligado</span>
+                  </div>
+                  <div class="ui__row ui__row--a">
+                    <code>7891.0119</code>
+                    <p>Introdutor 7F <i>Código novo do fornecedor &middot; definir De/Para</i></p>
+                    <span class="ui__val">4 un</span>
+                    <span class="ui__pill ui__pill--wait">Vincular</span>
+                  </div>
+                  <div class="ui__row ui__row--g">
+                    <code>7891.0067</code>
+                    <p>Guia hidrofílica<i>&rarr; produto interno GUI0021</i></p>
+                    <span class="ui__val">12 un</span>
+                    <span class="ui__pill ui__pill--ok">Ligado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. kanban de projetos -->
+        <article class="app reveal">
+          <div class="app__txt">
+            <span class="eyebrow">Aplicação web &middot; gestão de TI</span>
+            <h3>Quadro de demandas de TI</h3>
+            <p>As demandas de sistema deixam de viver em e-mail e planilha. Cada card guarda
+              prioridade, responsável e o histórico de quem moveu o quê e quando &mdash; do
+              pedido à entrega.</p>
+            <p><b>Entrega:</b> o gestor enxerga a fila real de TI, e a demanda esquecida deixa de
+              ser descoberta pelo usuário reclamando.</p>
+            <ul class="app__tags">
+              <li>JavaScript</li><li>Cloudflare KV</li><li>Histórico por card</li><li>Multiusuário</li>
+            </ul>
+          </div>
+          <div class="app__shot">
+            <div class="ui" role="img" aria-label="Tela ilustrativa do quadro de demandas de TI">
+              <div class="ui__app">
+                <span class="ui__logo">TI</span>
+                <div><b>Quadro de Demandas</b><span>Projetos e chamados</span></div>
+                <div class="ui__who"><b>9</b><span>em aberto</span></div>
+              </div>
+              <div class="ui__body">
+                <div class="ui__kanban">
+                  <div class="ui__col">
+                    <h4>Aberto <em>4</em></h4>
+                    <div class="ui__card ui__card--a"><b>Relatório de comissão</b><span>Alta &middot; Comercial</span></div>
+                    <div class="ui__card"><b>Ajuste de alçada</b><span>Média &middot; Compras</span></div>
+                    <div class="ui__card"><b>Layout de etiqueta</b><span>Baixa &middot; Logística</span></div>
+                  </div>
+                  <div class="ui__col">
+                    <h4>Atendimento <em>3</em></h4>
+                    <div class="ui__card"><b>Integração transportadora</b><span>Alta &middot; em homologação</span></div>
+                    <div class="ui__card ui__card--a"><b>Migração release</b><span>Alta &middot; testes</span></div>
+                  </div>
+                  <div class="ui__col">
+                    <h4>Concluído <em>12</em></h4>
+                    <div class="ui__card ui__card--g"><b>Painel de compras</b><span>Entregue 12/08</span></div>
+                    <div class="ui__card ui__card--g"><b>Bipagem de série</b><span>Entregue 04/08</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <p style="margin-top:2.5rem; text-align:center">
