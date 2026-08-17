@@ -872,6 +872,71 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
 .prose th, .prose td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--rule); }
 .prose th { background: var(--tint-blue); font-weight: 700; color: var(--ink); }
 
+/* ---------- glossario com janela ---------- */
+
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.gloss__item {
+  position: relative;
+  display: grid; gap: .45rem; align-content: start;
+  text-align: left;
+  padding: 1.35rem 1.3rem 1.45rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.gloss__item:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--blue); }
+.gloss__item b { font-family: var(--display); font-size: 1.1rem; font-weight: 700; padding-right: 1.6rem; }
+.gloss__item span { font-size: .92rem; color: var(--ink-2); }
+.gloss__item::after {
+  content: "+";
+  position: absolute; top: 1rem; right: 1.1rem;
+  display: grid; place-items: center;
+  width: 1.7rem; height: 1.7rem;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: var(--mono); font-size: 1.05rem; line-height: 1;
+}
+.gloss__tag {
+  justify-self: start;
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--green-deep);
+}
+
+.modal {
+  width: min(46rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
+}
+.modal::backdrop { background: rgba(6, 26, 40, .62); backdrop-filter: blur(3px); }
+.modal__in { padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 1rem; }
+.modal h3 { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.75rem); padding-right: 2.5rem; }
+.modal p { color: var(--ink-2); }
+.modal__x {
+  position: absolute; top: .9rem; right: .9rem;
+  width: 2.1rem; height: 2.1rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--rule); border-radius: 50%;
+  background: var(--paper); color: var(--ink-2);
+  font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.modal__x:hover { color: var(--blue); border-color: var(--blue); }
+.modal__src {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+  padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-size: .9rem; color: var(--ink-3);
+}
+.modal__src .btn { padding: .6rem 1.1rem; font-size: .89rem; }
+
 /* ---------- contato ---------- */
 
 .cta { position: relative; background: var(--grad-hero); color: #FFFFFF; overflow: hidden; }

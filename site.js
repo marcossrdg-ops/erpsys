@@ -55,6 +55,35 @@
     Array.prototype.forEach.call(blocos, function (el) { obs.observe(el); });
   }
 
+  /* ---- glossario: cada cartao abre a janela correspondente ---- */
+  var abridores = document.querySelectorAll("[data-abre]");
+  Array.prototype.forEach.call(abridores, function (botao) {
+    botao.addEventListener("click", function () {
+      var janela = document.getElementById(botao.getAttribute("data-abre"));
+      if (!janela) { return; }
+      if (typeof janela.showModal === "function") {
+        janela.showModal();
+      } else {
+        janela.setAttribute("open", "");  /* navegador antigo: abre sem sobreposicao */
+      }
+    });
+  });
+
+  var janelas = document.querySelectorAll("dialog.modal");
+  Array.prototype.forEach.call(janelas, function (janela) {
+    /* clique fora do conteudo fecha */
+    janela.addEventListener("click", function (ev) {
+      if (ev.target === janela) { janela.close(); }
+    });
+    var fechar = janela.querySelectorAll("[data-fecha]");
+    Array.prototype.forEach.call(fechar, function (botao) {
+      botao.addEventListener("click", function () {
+        if (typeof janela.close === "function") { janela.close(); }
+        else { janela.removeAttribute("open"); }
+      });
+    });
+  });
+
   /* ---- formulario sem servidor: monta a mensagem e abre o WhatsApp ---- */
   var form = document.getElementById("form-contato");
   var aviso = document.getElementById("form-aviso");

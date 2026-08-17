@@ -99,6 +99,154 @@
     </div>
   </section>
 
+  <!-- ================= GLOSSARIO ================= -->
+  <section class="band band--green">
+    <div class="shell">
+      <div class="head head--center reveal">
+        <span class="eyebrow">Entenda o Protheus</span>
+        <h2>Cinco termos que aparecem em toda conversa de ERP</h2>
+        <p>Clique para ver a explicação em linguagem direta, com o link para a documentação oficial
+          da TOTVS.</p>
+      </div>
+
+      <div class="gloss reveal">
+        <button class="gloss__item" type="button" data-abre="g-dicionario">
+          <span class="gloss__tag">Estrutura</span>
+          <b>Dicionário de dados</b>
+          <span>Onde o Protheus guarda a definição de cada tabela e campo.</span>
+        </button>
+
+        <button class="gloss__item" type="button" data-abre="g-configurador">
+          <span class="gloss__tag">Módulo</span>
+          <b>Configurador (SIGACFG)</b>
+          <span>O módulo que define o comportamento de todos os outros.</span>
+        </button>
+
+        <button class="gloss__item" type="button" data-abre="g-expedicao">
+          <span class="gloss__tag">Atualização</span>
+          <b>Expedição contínua</b>
+          <span>Os pacotes que a TOTVS libera entre um release e outro.</span>
+        </button>
+
+        <button class="gloss__item" type="button" data-abre="g-ciclo">
+          <span class="gloss__tag">Suporte</span>
+          <b>Ciclo de vida da versão</b>
+          <span>Até quando a sua versão continua recebendo correção.</span>
+        </button>
+
+        <button class="gloss__item" type="button" data-abre="g-pe">
+          <span class="gloss__tag">Customização</span>
+          <b>Ponto de entrada</b>
+          <span>O lugar certo de customizar sem quebrar a atualização.</span>
+        </button>
+      </div>
+
+      <!-- janelas -->
+      <dialog class="modal" id="g-dicionario">
+        <button class="modal__x" type="button" data-fecha aria-label="Fechar">&times;</button>
+        <div class="modal__in">
+          <h3>Dicionário de dados</h3>
+          <p>É o conjunto de tabelas em que o Protheus guarda a definição do próprio sistema: quais
+            tabelas existem (<code>SX2</code>), quais campos cada uma tem, com tamanho, tipo e
+            validação (<code>SX3</code>), quais índices existem (<code>SIX</code>) e quais perguntas
+            aparecem nas rotinas (<code>SX1</code>).</p>
+          <p>Na prática: quando um campo aparece em uma filial e não em outra, quando uma consulta
+            fica lenta sem motivo aparente, ou quando um erro estranho só acontece em um grupo de
+            empresa, o dicionário costuma ser o culpado &mdash; não o programa.</p>
+          <p><b>Por que isso importa para você:</b> dicionário desalinhado é uma das causas mais
+            comuns de erro que ninguém consegue explicar, e é também o que mais atrapalha na hora de
+            atualizar o release.</p>
+          <div class="modal__src">
+            <span>Documentação oficial:</span>
+            <a class="btn btn--line" href="https://tdn.totvs.com/pages/viewpage.action?pageId=312157700" target="_blank" rel="noopener">Ver no TDN &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="modal" id="g-configurador">
+        <button class="modal__x" type="button" data-fecha aria-label="Fechar">&times;</button>
+        <div class="modal__in">
+          <h3>Configurador (SIGACFG)</h3>
+          <p>É o módulo de administração do Protheus. Dele saem as decisões que valem para o sistema
+            inteiro: cadastro de usuários e permissões, parâmetros de comportamento, manutenção do
+            dicionário de dados, criação de campos e índices, e o controle das rotinas
+            disponíveis.</p>
+          <p>É o módulo mais poderoso e o mais perigoso. Um parâmetro alterado ali muda o
+            comportamento de rotinas em módulos que ninguém relacionou com a mudança &mdash; e o
+            efeito costuma aparecer dias depois, no fechamento.</p>
+          <p><b>Por que isso importa para você:</b> alteração em Configurador deveria ter registro de
+            quem mudou, o que mudou e por quê. Ambiente sem esse controle acumula configuração que
+            ninguém sabe explicar.</p>
+          <div class="modal__src">
+            <span>Documentação oficial:</span>
+            <a class="btn btn--line" href="https://tdn.totvs.com/pages/releaseview.action?pageId=312157952" target="_blank" rel="noopener">Ver no TDN &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="modal" id="g-expedicao">
+        <button class="modal__x" type="button" data-fecha aria-label="Fechar">&times;</button>
+        <div class="modal__in">
+          <h3>Expedição contínua</h3>
+          <p>Além do release semestral, a TOTVS publica pacotes de atualização com frequência muito
+            maior, por segmento de produto. São correções e melhorias que chegam sem esperar a
+            próxima versão completa.</p>
+          <p>A recomendação oficial é aplicar periodicamente os pacotes de <b>todos</b> os módulos
+            usados. O motivo é técnico: módulos integrados compartilham fontes, e atualizar só um
+            deles cria divergência entre partes que precisam conversar.</p>
+          <p><b>Por que isso importa para você:</b> muita empresa fica parada em uma versão por medo,
+            acumula pacotes não aplicados, e transforma a próxima atualização em um projeto grande.
+            Aplicar de forma regular é o que mantém o esforço pequeno.</p>
+          <div class="modal__src">
+            <span>Documentação oficial:</span>
+            <a class="btn btn--line" href="https://tdn.totvs.com/pages/releaseview.action?pageId=327322399" target="_blank" rel="noopener">Ver no TDN &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="modal" id="g-ciclo">
+        <button class="modal__x" type="button" data-fecha aria-label="Fechar">&times;</button>
+        <div class="modal__in">
+          <h3>Ciclo de vida da versão</h3>
+          <p>Cada versão do Protheus tem um período definido em que recebe correção e suporte da
+            TOTVS. Passado esse prazo, a versão sai de manutenção: problema encontrado não gera mais
+            correção para ela, e a saída passa a ser atualizar.</p>
+          <p>Isso vale inclusive para exigência legal. Quando uma obrigação fiscal muda, a entrega
+            costuma sair para as versões vigentes &mdash; quem está fora do ciclo fica sem o
+            atendimento.</p>
+          <p><b>Por que isso importa para você:</b> vale saber hoje em que ponto do ciclo o seu
+            ambiente está. É a diferença entre planejar uma atualização com calma e ser obrigado a
+            fazer às pressas por causa de um prazo fiscal.</p>
+          <div class="modal__src">
+            <span>Documentação oficial:</span>
+            <a class="btn btn--line" href="https://tdn.totvs.com/display/public/PROT/Ciclo+de+Vida+de+Software+-+TOTVS+Linha+Protheus" target="_blank" rel="noopener">Ver no TDN &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="modal" id="g-pe">
+        <button class="modal__x" type="button" data-fecha aria-label="Fechar">&times;</button>
+        <div class="modal__in">
+          <h3>Ponto de entrada</h3>
+          <p>É um lugar previsto pela própria TOTVS dentro das rotinas padrão onde o cliente pode
+            pendurar código próprio &mdash; para validar, bloquear, completar ou desviar um
+            comportamento &mdash; <b>sem alterar o fonte original</b>.</p>
+          <p>A diferença é decisiva na hora de atualizar. Customização em ponto de entrada, na
+            maioria dos casos, sobrevive ao novo release com ajuste pequeno. Customização feita
+            alterando fonte padrão entra em conflito a cada atualização, e transforma release em
+            projeto de risco.</p>
+          <p><b>Por que isso importa para você:</b> ao contratar desenvolvimento, pergunte
+            <i>onde</i> o código vai ficar. A resposta a essa pergunta define o custo de todas as
+            suas próximas atualizações.</p>
+          <div class="modal__src">
+            <span>Leia também:</span>
+            <a class="btn btn--line" href="artigo-customizar-ou-parametrizar.html">Customizar ou parametrizar? &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
   <section class="band band--blue">
     <div class="shell">
       <div class="head head--center reveal">
